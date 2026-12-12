@@ -138,31 +138,6 @@ NODE_ENV=production npm run server
 - [**API Reference**](./DEPLOYMENT.md#-rest-api-endpoints) - All endpoints
 - [**Architecture**](./DEPLOYMENT.md#-architecture-changes) - System design
 
-## 📝 Environment Variables
-
-```bash
-# Database
-DATABASE_URL=postgresql://user:password@localhost/airquality
-
-# Server
-PORT=3001
-NODE_ENV=production
-
-# City Configuration
-CITY_ID=almaty
-
-# Features
-ENABLE_ALERTS=true
-ENABLE_FORECASTING=true
-ENABLE_SENSOR_HEALTH_MONITORING=true
-
-# Update Intervals (milliseconds)
-SENSOR_DATA_REFRESH_INTERVAL=60000
-AQI_CALCULATION_INTERVAL=300000
-FORECAST_GENERATION_INTERVAL=3600000
-```
-
-You can also tune `PGPOOL_MAX` (default 10) or set `PGSSLMODE=require` when connecting to managed Postgres instances.
 
 ## Tech stack
 - **Vite + React**: Fast single-page experience; `src/App.jsx` manages hash-aware navigation without a router.
@@ -197,7 +172,3 @@ You need a PostgreSQL instance (local or cloud).
    Deploy the contents of the `dist/` directory to a static host (Netlify, Vercel, S3) or serve with a web server like Nginx.
 
 2. **Backend:** Run the API server.
-   ```bash
-   NODE_ENV=production npm run server
-   ```
-   Ensure the environnment variables (`DATABASE_URL`, `PORT`, etc.) are set in the production environment.
